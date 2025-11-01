@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <title>את יכולה להביא לי כסף?</title>
+  <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: radial-gradient(circle at center, #d9d9d9, #b0b0b0);
+      font-family: "Heebo", sans-serif;
+      overflow: hidden;
+    }
+
+    /* מסך פתיחה */
+    #welcome {
+      text-align: center;
+      font-size: 2em;
+      color: #2b2b2b;
+      opacity: 0;
+      transform: scale(0.8);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    #welcome.show {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* המסך הראשי */
+    #main {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    h1 {
+      font-size: 2.2em;
+      color: #2b2b2b;
+      margin-bottom: 40px;
+      text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.15);
+    }
+
+    .buttons {
+      display: flex;
+      gap: 25px;
+      position: relative;
+    }
+
+    button {
+      font-size: 1.3em;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+      font-weight: 600;
+    }
+
+    #yes {
+      background-color: #27ae60;
+      color: white;
+      box-shadow: 0 4px 10px rgba(39, 174, 96, 0.4);
+    }
+
+    #yes:hover {
+      background-color: #2ecc71;
+      transform: scale(1.1);
+      box-shadow: 0 6px 15px rgba(46, 204, 113, 0.5);
+    }
+
+    #no {
+      background-color: #e74c3c;
+      color: white;
+      position: absolute;
+      box-shadow: 0 4px 10px rgba(231, 76, 60, 0.4);
+    }
+
+    #no:hover {
+      transform: scale(1.1);
+    }
+
+    /* שטרות */
+    .money {
+      position: absolute;
+      font-size: 2em;
+      opacity: 0;
+      animation: fall 2s linear forwards;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(0); opacity: 1; }
+      100% { transform: translateY(600px); opacity: 0; }
+    }
+  </style>
+</head>
+<body>
+  <div id="welcome">ברוכה הבאה לאתר של עילאי 😎</div>
+
+  <div id="main">
+    <h1>את יכולה להביא לי כסף?</h1>
+    <div class="buttons">
+      <button id="yes">כן 😇</button>
+      <button id="no">לא 😈</button>
+    </div>
+  </div>
+
+  <!-- מוזיקה ברקע -->
+  <audio id="bgMusic" loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- אפקט צליל של שטרות -->
+  <audio id="cashSound">
+    <source src="https://actions.google.com/sounds/v1/money/cash_register.ogg" type="audio/ogg">
+  </audio>
+
+  <script>
+    const welcome = document.getElementById('welcome');
+    const main = document.getElementById('main');
+    const noBtn = document.getElementById('no');
+    const yesBtn = document.getElementById('yes');
+    const bgMusic = document.getElementById('bgMusic');
+    const cashSound = document.getElementById('cashSound');
+
+    // מסך פתיחה אנימטיבי
+    setTimeout(() => welcome.classList.add('show'), 100);
+
+    // אחרי 3 שניות עוברים לשאלה
+    setTimeout(() => {
+      welcome.style.display = 'none';
+      main.style.display = 'flex';
+      // נגן מוזיקת רקע
+      bgMusic.volume = 0.3;
+      bgMusic.play().catch(() => {
+        // בדפדפנים מסוימים צריך אינטראקציה מהמשתמש
+        console.log("המוזיקה תתחיל אחרי לחיצה ראשונה 🙂");
+      });
+    }, 3000);
+
+    // הכפתור "לא" בורח
+    noBtn.addEventListener('mouseenter', () => {
+      const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 50);
+      const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 50);
+      noBtn.style.left = `${x}px`;
+      noBtn.style.top = `${y}px`;
+    });
+
+    // כשלוחצים על "כן"
+    yesBtn.addEventListener('click', () => {
+      for (let i = 0; i < 10; i++) {
+        const money = document.createElement('div');
+        money.className = 'money';
+        money.textContent = '💸';
+        money.style.left = Math.random() * window.innerWidth + 'px';
+        money.style.top = '-50px';
+        money.style.animationDelay = Math.random() * 1 + 's';
+        document.body.appendChild(money);
+        setTimeout(() => money.remove(), 2500);
+      }
+
+      // אפקט קול
+      cashSound.currentTime = 0;
+      cashSound.play();
+
+      alert('ידעתי שאפשר לסמוך עלייך! 😍💰');
+    });
+  </script>
+</body>
+</html>
